@@ -23,7 +23,24 @@ header{position:sticky;top:0;z-index:20;background:rgba(245,248,255,.92);border-
 .logo svg{width:32px;height:32px}
 .hd nav{display:flex;gap:26px;font-size:15px;color:var(--mut)}.hd nav a{text-decoration:none}.hd nav a:hover{color:var(--ink)}
 .tel{font-weight:600;text-decoration:none}
-.hero{display:grid;grid-template-columns:1fr 460px;gap:48px;padding:56px 0 80px;align-items:start}
+.hero{display:grid;grid-template-columns:1fr 460px;gap:48px;padding-top:56px;padding-bottom:80px;align-items:start}
+.hph{position:relative;margin-top:36px;border-radius:26px;overflow:hidden;aspect-ratio:16/8;max-width:620px}
+.hph img{width:100%;height:100%;object-fit:cover;display:block}
+.hph .rt{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 30px rgba(13,27,62,.15);font-size:14px;color:var(--mut)}
+.hph .rt b{font-size:24px;color:var(--ink)}
+.hph .sm{position:absolute;right:16px;top:16px;width:92px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid #fff}
+.hph .sm img{width:100%;height:100%;object-fit:cover}
+.sv{padding:12px 12px 28px!important}
+.sv>*:not(.svi){margin-left:16px;margin-right:16px}
+.svi{height:180px;border-radius:14px;overflow:hidden;position:relative;margin-bottom:6px}
+.svi img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.sv:hover .svi img{transform:scale(1.06)}
+.sv .ico{position:relative;margin-top:-44px;border:4px solid #fff;background:var(--b2)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.team figure{margin:0;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:16/9}
+.team img{width:100%;height:100%;object-fit:cover}
+.team figcaption{position:absolute;inset:auto 0 0 0;padding:40px 22px 18px;color:#fff;background:linear-gradient(transparent,rgba(13,27,62,.8));font-weight:600}
+.team figcaption small{display:block;font-weight:400;opacity:.8}
 .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:14px;color:var(--mut)}
 .badge b{color:var(--g)}
 .hero h1{font-size:clamp(40px,5.4vw,72px);font-weight:800;margin:22px 0 20px}
@@ -90,7 +107,7 @@ footer{padding:36px 0;color:var(--mut);font-size:14px}
 footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .rv{opacity:0;transform:translateY(20px);transition:.6s ease}.rv.in{opacity:1;transform:none}
 @media(max-width:960px){.hd nav{display:none}.hero,.lead2{grid-template-columns:1fr}.srv,.steps{grid-template-columns:1fr 1fr}.chk{grid-template-columns:1fr}.ba{aspect-ratio:4/3}.lead2{padding:28px 20px}}
-@media(max-width:560px){.srv,.steps,.ticks{grid-template-columns:1fr}.tel{display:none}section{padding:56px 0}.calc{padding:20px}}
+@media(max-width:560px){.team{grid-template-columns:1fr}.hph .sm{display:none}.srv,.steps,.ticks{grid-template-columns:1fr}.tel{display:none}section{padding:56px 0}.calc{padding:20px}}
 </style>
 </head>
 <body>
@@ -106,6 +123,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <span class="badge"><b>●</b> Свободные клинеры на завтра: 4</span>
     <h1>Уборка квартир, после которой <span>хочется дома остаться</span></h1>
     <p class="lead">Приезжаем со своими средствами и техникой. Фиксированная цена — узнаете её сейчас, до заказа.</p>
+    <div class="hph rv"><img src="img/p0.webp" alt="Чистая светлая спальня"><div class="rt"><b>4,9★</b><span>1 240 отзывов<br>в Google</span></div><div class="sm"><img src="img/p6.webp" alt=""></div></div>
     <div class="ticks"><div><i></i>Проверенные клинеры</div><div><i></i>Гипоаллергенная химия</div><div><i></i>Оплата после уборки</div><div><i></i>Переделаем бесплатно</div></div>
   </div>
   <div class="calc rv" id="calc">
@@ -129,9 +147,9 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="srv"><div class="w">
   <h2 class="st rv">Услуги</h2><p class="sd rv">Три формата на любой случай — от еженедельной поддержки до переезда.</p>
   <div class="srv">
-    <div class="sv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10l6-5 6 5v10"/></svg></div><h3>Поддерживающая</h3><p>Пыль, полы, кухня и санузел. Идеально раз в неделю или две.</p><div class="pr">от 3 500 RSD</div></div>
-    <div class="sv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><h3>Генеральная</h3><p>Отмываем всё: шкафы внутри, плитку, люстры, двери и плинтусы.</p><div class="pr">от 6 000 RSD</div></div>
-    <div class="sv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21l7-7M14 4l6 6-8 8-6-6z"/></svg></div><h3>После ремонта</h3><p>Строительная пыль, затирка, краска и клей. Готовим квартиру к заезду.</p><div class="pr">от 8 000 RSD</div></div>
+    <div class="sv rv"><div class="svi"><img src="img/p5.webp" alt="" loading="lazy"></div><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10l6-5 6 5v10"/></svg></div><h3>Поддерживающая</h3><p>Пыль, полы, кухня и санузел. Идеально раз в неделю или две.</p><div class="pr">от 3 500 RSD</div></div>
+    <div class="sv rv"><div class="svi"><img src="img/p17.webp" alt="" loading="lazy"></div><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><h3>Генеральная</h3><p>Отмываем всё: шкафы внутри, плитку, люстры, двери и плинтусы.</p><div class="pr">от 6 000 RSD</div></div>
+    <div class="sv rv"><div class="svi"><img src="img/p16.webp" alt="" loading="lazy"></div><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21l7-7M14 4l6 6-8 8-6-6z"/></svg></div><h3>После ремонта</h3><p>Строительная пыль, затирка, краска и клей. Готовим квартиру к заезду.</p><div class="pr">от 8 000 RSD</div></div>
   </div>
 </div></section>
 
@@ -158,6 +176,10 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="rv"><h3>Подтверждение</h3><p>Менеджер пишет в WhatsApp или Viber и фиксирует время.</p></div>
     <div class="rv"><h3>Уборка</h3><p>Клинер приезжает со всем необходимым — вам ничего не нужно.</p></div>
     <div class="rv"><h3>Приёмка</h3><p>Проверяете результат и платите. Что-то не так — исправим.</p></div>
+  </div>
+  <div class="team">
+    <figure class="rv"><img src="img/p3.webp" alt="Клинер моет раковину" loading="lazy"><figcaption>Своя химия и инвентарь<small>Гипоаллергенные средства, микрофибра, пароочиститель</small></figcaption></figure>
+    <figure class="rv"><img src="img/p7.webp" alt="Убранная гостиная" loading="lazy"><figcaption>Результат — с фотоотчётом<small>Присылаем фото после уборки в мессенджер</small></figcaption></figure>
   </div>
 </div></section>
 
