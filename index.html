@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чисто — уборка квартир в Белграде</title>
+<meta name="description" content="Поддерживающая и генеральная уборка, уборка после ремонта. Рассчитайте стоимость за 30 секунд.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F8FF;--ink:#0D1B3E;--mut:#5B6785;--b:#1E6BFF;--b2:#E3ECFF;--g:#22C55E;--line:#DDE5F5}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Onest,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.025em;font-weight:700}
+p{margin:0}a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 24px;border-radius:14px;background:var(--b);color:#fff;font:600 16px Onest;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:#1557D6;transform:translateY(-1px)}
+.btn.w2{background:#fff;color:var(--ink);border:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(245,248,255,.92);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.hd nav{display:flex;gap:26px;font-size:15px;color:var(--mut)}.hd nav a{text-decoration:none}.hd nav a:hover{color:var(--ink)}
+.tel{font-weight:600;text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr 460px;gap:48px;padding:56px 0 80px;align-items:start}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:14px;color:var(--mut)}
+.badge b{color:var(--g)}
+.hero h1{font-size:clamp(40px,5.4vw,72px);font-weight:800;margin:22px 0 20px}
+.hero h1 span{color:var(--b)}
+.hero .lead{font-size:19px;color:var(--mut);max-width:520px}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px;max-width:520px}
+.ticks div{display:flex;gap:10px;align-items:center;font-weight:500}
+.ticks i{width:24px;height:24px;border-radius:50%;background:var(--b2);display:grid;place-items:center;flex:none}
+.ticks i::after{content:"";width:10px;height:5px;border-left:2px solid var(--b);border-bottom:2px solid var(--b);transform:rotate(-45deg) translate(1px,-1px)}
+.calc{background:#fff;border-radius:24px;padding:28px;box-shadow:0 30px 70px rgba(13,27,62,.1);border:1px solid var(--line)}
+.calc h3{font-size:22px;margin-bottom:18px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-radius:12px;padding:4px;margin-bottom:18px}
+.seg button{font:500 14px Onest;padding:10px 6px;border:0;border-radius:9px;background:none;cursor:pointer;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(13,27,62,.08)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cnt{display:flex;align-items:center;gap:14px}
+.cnt button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.cnt b{min-width:18px;text-align:center}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.ex label{cursor:pointer}
+.ex input{display:none}
+.ex span{display:inline-block;padding:8px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;transition:.15s}
+.ex input:checked+span{background:var(--b);color:#fff;border-color:var(--b)}
+.tot{display:flex;justify-content:space-between;align-items:end;margin:18px 0}
+.tot span{color:var(--mut);font-size:14px}
+.tot b{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.calc .btn{width:100%}
+.calc small{display:block;text-align:center;margin-top:10px;color:var(--mut);font-size:13px}
+section{padding:80px 0}
+.st{font-size:clamp(32px,4vw,50px);font-weight:800;margin-bottom:12px}
+.sd{color:var(--mut);font-size:18px;margin-bottom:40px;max-width:600px}
+.srv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sv{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s}
+.sv:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(13,27,62,.08)}
+.sv .ico{width:52px;height:52px;border-radius:14px;background:var(--b2);display:grid;place-items:center}
+.sv .ico svg{width:26px;height:26px;stroke:var(--b);fill:none;stroke-width:1.8}
+.sv h3{font-size:22px}.sv p{color:var(--mut);font-size:15px;flex:1}
+.sv .pr{font-weight:700;font-size:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{font:500 15px Onest;padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 30px;background:#fff;border-radius:22px;padding:30px;border:1px solid var(--line)}
+.chk div{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.chk div::before{content:"✓";flex:none;width:22px;height:22px;border-radius:6px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.ba{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/8;border:1px solid var(--line);user-select:none;touch-action:none;cursor:ew-resize}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .hand{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%)}
+.ba .hand::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.ba .lb{position:absolute;top:16px;padding:6px 12px;border-radius:999px;background:rgba(13,27,62,.75);color:#fff;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--b);color:#fff;font-weight:700;margin-bottom:18px}
+.steps h3{font-size:18px;margin-bottom:6px}.steps p{color:var(--mut);font-size:15px}
+.lead2{background:var(--ink);color:#fff;border-radius:28px;padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.lead2 h2{font-size:clamp(30px,3.6vw,46px);font-weight:800}
+.lead2 p{color:#A9B5D6;margin-top:14px}
+form{display:grid;gap:12px}
+input{font:16px Onest;padding:16px;border-radius:12px;border:1px solid transparent;outline:none}
+input:focus{border-color:var(--b)}
+.ok{display:none;background:#fff;color:var(--ink);border-radius:18px;padding:26px;text-align:center}
+.ok b{display:block;font-size:24px;margin-bottom:6px}
+footer{padding:36px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.rv{opacity:0;transform:translateY(20px);transition:.6s ease}.rv.in{opacity:1;transform:none}
+@media(max-width:960px){.hd nav{display:none}.hero,.lead2{grid-template-columns:1fr}.srv,.steps{grid-template-columns:1fr 1fr}.chk{grid-template-columns:1fr}.ba{aspect-ratio:4/3}.lead2{padding:28px 20px}}
+@media(max-width:560px){.srv,.steps,.ticks{grid-template-columns:1fr}.tel{display:none}section{padding:56px 0}.calc{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="w hd">
+  <a class="logo" href="#"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#1E6BFF"/><path d="M9 17l5 5 9-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Чисто</a>
+  <nav><a href="#srv">Услуги</a><a href="#inc">Что входит</a><a href="#ba">До и после</a><a href="#how">Как работаем</a></nav>
+  <a class="tel" href="#lead">+381 60 000 00 00</a>
+</div></header>
+
+<main>
+<div class="w hero">
+  <div>
+    <span class="badge"><b>●</b> Свободные клинеры на завтра: 4</span>
+    <h1>Уборка квартир, после которой <span>хочется дома остаться</span></h1>
+    <p class="lead">Приезжаем со своими средствами и техникой. Фиксированная цена — узнаете её сейчас, до заказа.</p>
+    <div class="ticks"><div><i></i>Проверенные клинеры</div><div><i></i>Гипоаллергенная химия</div><div><i></i>Оплата после уборки</div><div><i></i>Переделаем бесплатно</div></div>
+  </div>
+  <div class="calc rv" id="calc">
+    <h3>Рассчитайте стоимость</h3>
+    <div class="seg" id="type"><button class="on" data-k="1">Обычная</button><button data-k="1.7">Генеральная</button><button data-k="2.2">После ремонта</button></div>
+    <div class="row"><span>Комнаты</span><div class="cnt"><button data-c="r" data-d="-1">−</button><b id="r">1</b><button data-c="r" data-d="1">+</button></div></div>
+    <div class="row"><span>Санузлы</span><div class="cnt"><button data-c="b" data-d="-1">−</button><b id="b">1</b><button data-c="b" data-d="1">+</button></div></div>
+    <div class="ex" id="ex">
+      <label><input type="checkbox" value="1500"><span>Духовка</span></label>
+      <label><input type="checkbox" value="1500"><span>Холодильник</span></label>
+      <label><input type="checkbox" value="1200"><span>Окна ×2</span></label>
+      <label><input type="checkbox" value="2000"><span>Балкон</span></label>
+      <label><input type="checkbox" value="900"><span>Глажка 1 ч</span></label>
+    </div>
+    <div class="tot"><span>Итого, ~<em id="hrs">2,5</em> ч работы</span><b id="sum">4 500 RSD</b></div>
+    <a class="btn" href="#lead" id="go">Заказать уборку</a>
+    <small>Скидка 10% на первый заказ по промокоду CHISTO</small>
+  </div>
+</div>
+
+<section id="srv"><div class="w">
+  <h2 class="st rv">Услуги</h2><p class="sd rv">Три формата на любой случай — от еженедельной поддержки до переезда.</p>
+  <div class="srv">
+    <div class="sv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10l6-5 6 5v10"/></svg></div><h3>Поддерживающая</h3><p>Пыль, полы, кухня и санузел. Идеально раз в неделю или две.</p><div class="pr">от 3 500 RSD</div></div>
+    <div class="sv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><h3>Генеральная</h3><p>Отмываем всё: шкафы внутри, плитку, люстры, двери и плинтусы.</p><div class="pr">от 6 000 RSD</div></div>
+    <div class="sv rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21l7-7M14 4l6 6-8 8-6-6z"/></svg></div><h3>После ремонта</h3><p>Строительная пыль, затирка, краска и клей. Готовим квартиру к заезду.</p><div class="pr">от 8 000 RSD</div></div>
+  </div>
+</div></section>
+
+<section id="inc"><div class="w">
+  <h2 class="st rv">Что входит в уборку</h2><p class="sd rv">Чек-лист генеральной уборки. Клинер отмечает каждый пункт в приложении.</p>
+  <div class="tabs" id="tabs"><button class="on" data-t="k">Кухня</button><button data-t="b">Санузел</button><button data-t="r">Комнаты</button><button data-t="h">Прихожая</button></div>
+  <div class="chk" id="chk"></div>
+</div></section>
+
+<section id="ba"><div class="w">
+  <h2 class="st rv">До и после</h2><p class="sd rv">Потяните ползунок — так выглядит кухня после генеральной уборки.</p>
+  <div class="ba rv" id="baw">
+    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice"><rect width="800" height="400" fill="#C9C1AE"/><rect y="250" width="800" height="150" fill="#9C9078"/><rect x="60" y="150" width="680" height="110" fill="#A69A82"/><rect x="80" y="60" width="200" height="80" fill="#B3A890"/><rect x="520" y="60" width="200" height="80" fill="#B3A890"/><circle cx="420" cy="200" r="22" fill="#7D7260"/><g fill="#6F6452" opacity=".5"><circle cx="150" cy="200" r="14"/><circle cx="600" cy="210" r="18"/><circle cx="300" cy="320" r="26"/><circle cx="520" cy="340" r="16"/><ellipse cx="660" cy="300" rx="40" ry="12"/></g><path d="M100 120 l40 30 M600 90 l30 40" stroke="#5E5444" stroke-width="3"/></svg>
+    <svg class="after" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice"><rect width="800" height="400" fill="#F3F7FF"/><rect y="250" width="800" height="150" fill="#E2EAF8"/><rect x="60" y="150" width="680" height="110" fill="#fff"/><rect x="80" y="60" width="200" height="80" fill="#fff" stroke="#DDE5F5"/><rect x="520" y="60" width="200" height="80" fill="#fff" stroke="#DDE5F5"/><circle cx="420" cy="200" r="22" fill="#1E6BFF" opacity=".15"/><g fill="#fff"><path d="M200 300 l6 -14 6 14 14 6 -14 6 -6 14 -6 -14 -14 -6z"/><path d="M560 190 l4 -10 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4z" fill="#1E6BFF" opacity=".5"/><path d="M680 90 l4 -10 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4z" fill="#1E6BFF" opacity=".5"/></g></svg>
+    <span class="lb" style="left:16px">До</span><span class="lb" style="right:16px">После</span>
+    <div class="hand" id="hand"></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="w">
+  <h2 class="st rv">Как это работает</h2><p class="sd rv">От заявки до чистой квартиры — без звонков и ожидания.</p>
+  <div class="steps">
+    <div class="rv"><h3>Заявка</h3><p>Рассчитываете цену и оставляете номер — 1 минута.</p></div>
+    <div class="rv"><h3>Подтверждение</h3><p>Менеджер пишет в WhatsApp или Viber и фиксирует время.</p></div>
+    <div class="rv"><h3>Уборка</h3><p>Клинер приезжает со всем необходимым — вам ничего не нужно.</p></div>
+    <div class="rv"><h3>Приёмка</h3><p>Проверяете результат и платите. Что-то не так — исправим.</p></div>
+  </div>
+</div></section>
+
+<section id="lead"><div class="w">
+  <div class="lead2 rv">
+    <div><h2>Оставьте номер — подберём время уборки</h2><p id="lsum">Ваш расчёт: обычная уборка, 1 комната — 4 500 RSD</p></div>
+    <div>
+      <form id="f" novalidate><input name="n" placeholder="Имя" required><input name="p" type="tel" placeholder="+381 …" required><input name="a" placeholder="Район (необязательно)"><button class="btn" type="submit">Жду звонка</button></form>
+      <div class="ok" id="ok"><b>Заявка принята ✓</b>Напишем в течение 15 минут в рабочее время.</div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="w"><span>© 2026 Чисто · Белград</span><span>Демо-проект студии noise. Компания вымышленная.</span></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);let K=1,R=1,B=1;const TN={1:'обычная',1.7:'генеральная',2.2:'после ремонта'};
+function calc(){let s=(2500+R*1200+B*800)*K;let h=(1.5+R*.6+B*.4)*K;
+ document.querySelectorAll('#ex input:checked').forEach(i=>{s+=+i.value;h+=.4});s=Math.round(s/100)*100;
+ $('sum').textContent=s.toLocaleString('ru-RU')+' RSD';$('hrs').textContent=(Math.round(h*2)/2).toString().replace('.',',');
+ $('lsum').textContent=`Ваш расчёт: ${TN[K]} уборка, ${R} ${R==1?'комната':R<5?'комнаты':'комнат'} — ${s.toLocaleString('ru-RU')} RSD`}
+$('type').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('type').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));K=+b.dataset.k;calc()};
+$('calc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;if(b.dataset.c==='r')R=Math.min(6,Math.max(1,R+ +b.dataset.d));else B=Math.min(4,Math.max(1,B+ +b.dataset.d));$('r').textContent=R;$('b').textContent=B;calc()});
+$('ex').onchange=calc;calc();
+const CH={k:['Моем плиту, духовку снаружи и вытяжку','Протираем фасады и столешницы','Чистим раковину и смеситель до блеска','Моем микроволновку внутри','Выносим мусор и меняем пакет','Моем пол и плинтусы'],
+ b:['Отмываем плитку и швы','Чистим ванну, душевую и стекло','Дезинфицируем унитаз','Полируем зеркала и смесители','Протираем шкафчики','Моем пол'],
+ r:['Протираем пыль на всех поверхностях','Пылесосим ковры и мебель','Протираем подоконники и батареи','Меняем постельное бельё','Чистим зеркала и стекло','Моем пол и плинтусы'],
+ h:['Моем входную дверь и ручки','Протираем обувницу и полки','Чистим зеркало','Пылесосим коврик','Протираем выключатели','Моем пол']};
+function ch(t){$('chk').innerHTML=CH[t].map(x=>`<div>${x}</div>`).join('')}ch('k');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ch(b.dataset.t)};
+const ba=$('baw'),af=ba.querySelector('.after');let drag=false;
+function mv(x){const r=ba.getBoundingClientRect();const p=Math.min(100,Math.max(0,(x-r.left)/r.width*100));af.style.clipPath=`inset(0 0 0 ${p}%)`;$('hand').style.left=p+'%'}
+ba.addEventListener('pointerdown',e=>{drag=true;ba.setPointerCapture(e.pointerId);mv(e.clientX)});ba.addEventListener('pointermove',e=>drag&&mv(e.clientX));ba.addEventListener('pointerup',()=>drag=false);
+$('f').onsubmit=e=>{e.preventDefault();let ok=true;e.target.querySelectorAll('[required]').forEach(i=>{const b=!i.value.trim();i.style.borderColor=b?'#FF5A5A':'';if(b)ok=false});if(ok){e.target.style.display='none';$('ok').style.display='block'}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
