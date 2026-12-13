@@ -28,7 +28,7 @@ function calc(anim=true){
   $('#hrs').textContent=(Math.round(h*2)/2).toString().replace('.',',');
   const o={v:shown};gsap.to(o,{v:s,duration:anim&&!reduce?.8:0,ease:'power3.out',onUpdate:()=>sumEl.textContent=fmt(o.v)});shown=s;
   if(anim&&!reduce)gsap.fromTo('#rc',{rotate:-1.2},{rotate:0,duration:.8,ease:'elastic.out(1,.4)'});
-  $('#lsum').textContent=`Ваш расчёт: ${TN[K]} уборка, ${R} ${plural(R,'комната','комнаты','комнат')} — ${fmt(s)} RSD`;
+  $('#lsum').textContent=`Ваш расчёт: ${TN[K]} уборка, ${R} ${plural(R,'комната','комнаты','комнат')} — ${fmt(s)} ₽`;
 }
 const setK=b=>{seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));K=+b.dataset.k;pill(b,true);calc()};
 seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setK(b)});
