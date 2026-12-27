@@ -3,124 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Чисто. — уборка квартир в Москве</title>
-<meta name="description" content="Уборка квартир в Москве: поддерживающая, генеральная, после ремонта. Цена до уборки и после неё одна и та же. Оплата после приёмки.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%23ffe066%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22%23121417%22/%3E%3C/svg%3E">
+<title>Чисто. Уборка квартир в Москве от 4 500 ₽</title>
+<meta name="description" content="Уборка квартир в Москве: поддерживающая, генеральная, после ремонта. Цену видите до уборки, после неё она та же.">
+<meta name="theme-color" content="#1c52bc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%231c52bc%22/%3E%3Ccircle cx=%2216%22 cy=%2219%22 r=%227%22 fill=%22%23f6f2ea%22/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/hero-d.webp" media="(min-aspect-ratio: 751/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-m.webp" media="(max-aspect-ratio: 3/4)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&family=Bad+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20">
+<noscript><style>.dull,.shine{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
-<header class="hd">
-  <a class="logo" href="#top">Чисто<b>.</b></a>
+<header class="hd" id="hd">
+  <a class="logo" href="#top" aria-label="Чисто, наверх">Чисто.</a>
   <nav class="nav" aria-label="Разделы"><a href="#calc">Цена</a><a href="#list">Что моем</a><a href="#who">Кто придёт</a></nav>
   <a class="tel" href="tel:+79000000000">+7 900 000-00-00</a>
-  <a class="btn sm" href="#calc">Рассчитать</a>
 </header>
 
 <main id="main">
-<section class="hero wrap" id="top">
+<section class="hero" id="top">
+  <picture class="sc"><source media="(max-aspect-ratio: 3/4)" srcset="img/hero-m.webp" width="1050" height="2310"><img id="scA" src="img/hero-d.webp" width="1920" height="1267" alt="Слово «Чисто» белыми буквами стоит в синей комнате и отражается в вымытом паркете" fetchpriority="high"></picture>
+  <div class="dull" id="dull" aria-hidden="true"><div class="dull-in"><picture class="sc"><source media="(max-aspect-ratio: 3/4)" srcset="img/hero-m0.webp"><img id="scB" src="img/hero-d0.webp" alt=""></picture></div></div>
+  <i class="shine" aria-hidden="true"></i>
   <div class="hero-t">
-    <span class="badge"><i></i>Свободные клинеры на завтра: 4</span>
-    <h1>Чисто<b>.</b></h1>
-    <p class="lead">Уборка квартир в Москве. Приезжаем со своей химией, убираем по чек-листу, а цену называем до уборки — и после неё она такая же.</p>
-    <div class="cta"><a class="btn" href="#calc">Рассчитать уборку</a><a class="btn ghost" href="#list">Что входит</a></div>
-    <p class="rate"><b>4,9★</b> 1 240 отзывов в Google</p>
-    <p class="hint">На столе — то, что наши клинеры нашли за одну неделю. Разбросайте вещи, и они вернутся на место.</p>
-  </div>
-  <div class="table" id="table" aria-label="Стол после уборки: записка и найденные вещи">
-    <div class="note" id="note" aria-label="Записка от клинера"></div>
+    <h1><span class="vh">Чисто.</span> Уборка квартир в&nbsp;Москве</h1>
+    <p class="hero-p">от 4&nbsp;500&nbsp;₽</p>
+    <a class="btn" href="#calc">Рассчитать уборку</a>
   </div>
 </section>
 
-<div class="after" aria-label="Квартиры после уборки">
-  <figure class="af-a"><img src="img/p0.webp" alt="Светлая спальня после уборки: заправленная кровать, чистый подоконник" loading="lazy"><figcaption>Спальня, 2 часа</figcaption></figure>
-  <figure class="af-b"><img src="img/p16.webp" alt="Кухня-столовая после генеральной уборки" loading="lazy"><figcaption>Кухня после ремонта, 6 часов</figcaption></figure>
-  <figure class="af-c"><img src="img/p3.webp" alt="Микрофибровая швабра на деревянном полу" loading="lazy"><figcaption>Паркет — только микрофибра</figcaption></figure>
-</div>
-
-<section class="calc" id="calc">
-  <div class="wrap calc-g">
+<section class="calc" id="calc" aria-labelledby="calcH">
+  <div class="wrap">
+    <div class="calc-h"><h2 id="calcH">Цена стоит на&nbsp;месте.</h2><p>Сколько видите здесь, столько и&nbsp;заплатите.</p></div>
     <div class="ctl">
-      <h2>Цена — до уборки. После неё такая же.</h2>
-      <p class="sub">Выберите, что убрать. Жёлтая записка — это то, что вы найдёте на столе вечером.</p>
-      <p class="lab" id="tyl">Уборка</p>
-      <div class="seg" id="type" role="radiogroup" aria-labelledby="tyl">
+      <div class="c-type" role="radiogroup" aria-label="Уборка" id="type">
         <button type="button" role="radio" aria-checked="true" data-k="1">Поддерживающая</button>
-        <button type="button" role="radio" aria-checked="false" data-k="1.7">Генеральная</button>
-        <button type="button" role="radio" aria-checked="false" data-k="2.2">После ремонта</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-k="1.7">Генеральная</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-k="2.2">После ремонта</button>
       </div>
-      <div class="cnt">
-        <div><p class="lab" id="rl">Комнаты</p><div class="step" role="group" aria-labelledby="rl"><button type="button" data-s="r" data-d="-1" aria-label="Меньше комнат">−</button><output id="rv">1</output><button type="button" data-s="r" data-d="1" aria-label="Больше комнат">+</button></div></div>
-        <div><p class="lab" id="bl">Санузлы</p><div class="step" role="group" aria-labelledby="bl"><button type="button" data-s="b" data-d="-1" aria-label="Меньше санузлов">−</button><output id="bv">1</output><button type="button" data-s="b" data-d="1" aria-label="Больше санузлов">+</button></div></div>
+      <div class="c-cnt">
+        <div class="step" role="group" aria-label="Комнаты"><button type="button" data-s="r" data-d="-1" aria-label="Меньше комнат">−</button><p><output id="rv">1</output> <span id="rw">комната</span></p><button type="button" data-s="r" data-d="1" aria-label="Больше комнат">+</button></div>
+        <div class="step" role="group" aria-label="Санузлы"><button type="button" data-s="b" data-d="-1" aria-label="Меньше санузлов">−</button><p><output id="bv">1</output> <span id="bw">санузел</span></p><button type="button" data-s="b" data-d="1" aria-label="Больше санузлов">+</button></div>
       </div>
-      <p class="lab">Ещё</p>
-      <div class="ex" id="ex">
-        <label><input type="checkbox" value="1500" data-n="отмыли духовку внутри" data-s="духовка">Духовка внутри <span>+1 500 ₽</span></label>
-        <label><input type="checkbox" value="1500" data-n="помыли холодильник" data-s="холодильник">Холодильник <span>+1 500 ₽</span></label>
-        <label><input type="checkbox" value="1200" data-n="помыли окна" data-s="окна">Окна, 2 створки <span>+1 200 ₽</span></label>
-        <label><input type="checkbox" value="2000" data-n="убрали балкон" data-s="балкон">Балкон <span>+2 000 ₽</span></label>
-        <label><input type="checkbox" value="900" data-n="погладили бельё" data-s="глажка">Глажка, 1 час <span>+900 ₽</span></label>
+      <div class="c-ex" id="ex" role="group" aria-label="Дополнительно">
+        <label><input type="checkbox" value="1500" data-s="духовка"><span>Духовка внутри</span><b>+1&nbsp;500&nbsp;₽</b></label>
+        <label><input type="checkbox" value="1500" data-s="холодильник"><span>Холодильник</span><b>+1&nbsp;500&nbsp;₽</b></label>
+        <label><input type="checkbox" value="1200" data-s="окна"><span>Окна, 2 створки</span><b>+1&nbsp;200&nbsp;₽</b></label>
+        <label><input type="checkbox" value="2000" data-s="балкон"><span>Балкон</span><b>+2&nbsp;000&nbsp;₽</b></label>
+        <label><input type="checkbox" value="900" data-s="глажка"><span>Глажка, 1 час</span><b>+900&nbsp;₽</b></label>
       </div>
     </div>
-    <div class="cnote-w">
-      <div class="cnote" id="cnote" aria-live="polite"></div>
-      <div class="pay"><p class="sum" id="sum"></p><p class="sum-s">Оплата после уборки. Первый заказ — минус 10 % по слову «чисто».</p><a class="btn" href="#lead">Заказать уборку</a></div>
-    </div>
+  </div>
+  <div class="wrap sum">
+    <output class="sum-p" id="price" aria-live="polite"></output>
+    <div class="sum-r"><p id="hrs"></p><a class="btn" href="#lead">Заказать</a></div>
   </div>
 </section>
 
-<section class="list wrap" id="list">
-  <div class="ls-h">
-    <h2>Что моем. Пункт за пунктом.</h2>
-    <p>Клинер отмечает каждый пункт в приложении — вы видите галочки в реальном времени. Нет галочки — нет пункта.</p>
-  </div>
-  <div class="ls-g">
+<section class="list" id="list" aria-labelledby="listH">
+  <div class="ls-ph" id="lsPh"></div>
+  <div class="ls-t">
+    <h2 id="listH">Что моем</h2>
     <div class="rooms" role="tablist" aria-label="Комнаты" id="rooms"></div>
-    <div class="sheet" role="tabpanel" aria-label="Чек-лист"><p class="live" id="live"></p><ul class="chk" id="chk"></ul></div>
+    <ul class="chk" id="chk" role="tabpanel" aria-labelledby="listH"></ul>
   </div>
 </section>
 
-<section class="who" id="who">
-  <div class="wrap who-g">
-    <div>
-      <h2>Ключи под ковриком не оставим.</h2>
-      <p>Все клинеры — в штате, с проверкой документов и двумя неделями стажировки. Накануне пришлём имя и фото того, кто придёт. Ключи передаём только из рук в руки.</p>
-    </div>
-    <div class="msg" id="msg" aria-label="Пример сообщения накануне уборки">
-      <p class="msg-d">Вчера, 19:02</p>
-      <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="bub">
-        <div class="ava" aria-hidden="true">М</div>
-        <div>
-          <p class="bub-h">Чисто.</p>
-          <p>Добрый вечер! Завтра в 10:00 к вам придёт Марина. Она с нами 4 года, за плечами больше 1 200 уборок.</p>
-          <p>Ключи после уборки — только вам в руки или консьержу, как скажете.</p>
-        </div>
-      </div>
-    </div>
-    <figure class="who-ph"><img src="img/p6.webp" alt="Двое застилают свежее бельё в светлой спальне" loading="lazy"></figure>
-    <ul class="prom">
-      <li><b>Оплата после уборки</b><span>Сначала смотрите, потом платите.</span></li>
-      <li><b>Переделаем бесплатно</b><span>Если что-то не так — в течение суток.</span></li>
-      <li><b>Своя химия и техника</b><span>Гипоаллергенные средства, пароочиститель, микрофибра.</span></li>
-      <li><b>Фото после уборки</b><span>Присылаем в мессенджер, даже если вы дома.</span></li>
-    </ul>
+<section class="who" id="who" aria-labelledby="whoH">
+  <img class="who-ph" src="img/living.webp" width="1920" height="1282" alt="Чистая гостиная: синий диван, большое окно, дубовый паркет ёлочкой" loading="lazy" decoding="async">
+  <div class="who-t">
+    <h2 id="whoH">Вы&nbsp;заранее знаете, кто придёт</h2>
+    <div class="bub"><p class="bub-h">Чисто. <span>19:02</span></p><p>Завтра в&nbsp;10:00 к&nbsp;Вам придёт Марина. Химию и&nbsp;пылесос привезёт с&nbsp;собой, ключи отдаст Вам в&nbsp;руки.</p></div>
   </div>
 </section>
+<ul class="prom"><li>Платите после уборки, когда всё посмотрели.</li><li>Не&nbsp;понравилось&nbsp;- переделаем бесплатно.</li></ul>
 
-<section class="lead-s" id="lead">
+<section class="lead-s" id="lead" aria-labelledby="leadH">
+  <i class="sun" aria-hidden="true"></i>
   <div class="wrap lead-g">
-    <div>
-      <h2>Оставьте номер — подберём время</h2>
-      <p id="leadSum">Ваш расчёт появится здесь.</p>
-    </div>
+    <div><h2 id="leadH">Когда к&nbsp;Вам?</h2><p id="leadSum"></p></div>
     <form class="form" id="form" novalidate>
-      <label for="fn">Имя</label><input id="fn" autocomplete="name">
-      <label for="fp">Телефон</label><input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7">
-      <label for="fd">Район или метро</label><input id="fd" placeholder="Необязательно">
-      <p class="err" id="ferr" hidden>Проверьте телефон: нужно 10 цифр, например +7 900 123-45-67. Без него не сможем подтвердить время.</p>
+      <label for="fn">Имя</label><input id="fn" name="name" autocomplete="name">
+      <label for="fp">Телефон</label><input id="fp" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" aria-describedby="ferr" required>
+      <p class="err" id="ferr" role="alert"></p>
+      <label for="fd">Когда удобно</label><input id="fd" name="when" placeholder="Завтра после 10:00">
       <button class="btn" type="submit">Жду звонка</button>
     </form>
     <div class="ok" id="ok" hidden tabindex="-1"></div>
@@ -128,12 +96,11 @@
 </section>
 </main>
 
-<footer class="ft">
-  <div class="wrap ft-g">
-    <p class="ft-logo">Чисто<b>.</b></p>
-    <p>Москва, каждый день 8:00–21:00. <a href="tel:+79000000000">+7 900 000-00-00</a><br>Демо-проект студии noise. Компания вымышленная.</p>
-  </div>
-</footer>
-<script src="app.js?v=11"></script>
+<footer class="ft"><div class="wrap ft-g">
+  <p class="ft-logo">Чисто.</p>
+  <p>Москва, каждый день 8:00-21:00. <a href="tel:+79000000000">+7 900 000-00-00</a></p>
+  <p>Демо-проект студии noise. Компания вымышленная. <a href="img/CREDITS.txt">Фото</a></p>
+</div></footer>
+<script src="app.js?v=20"></script>
 </body>
 </html>
